@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siebenmeter – Dein Handballtraining steht. Auch wenn drei absagen.</title>
+<meta name="description" content="Für alle, die Handball trainieren, auch ohne Trainerschein: Siebenmeter plant dein Training für Kinder, erklärt jede Übung und passt den Plan an, wenn jemand absagt.">
+<meta name="robots" content="noindex">
+<!-- Startseite Version 13 · 03.12.2026 · Inhalte: BRIEF.md · Gestaltung: DESIGN.md · frühere Versionen in archiv/ -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Permanent+Marker&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parkett:#F3EEE6; --blau:#1D4FD1; --tinte:#14161A; --orange:#FF5B1F;
+    --kreide:#FFFFFF; --grau:#666A71;
+    --linie:rgba(20,22,26,.12); --linie-blau:rgba(255,255,255,.35);
+    --schatten:0 8px 24px rgba(20,22,26,.08);
+    --head:Unbounded,"Arial Black",sans-serif;
+    --text:"DM Sans",system-ui,sans-serif;
+    --marker:"Permanent Marker",cursive;
+    --rand:20px; --section:64px; --innen:40px; --max:1360px;
+  }
+  @media (min-width:768px){ :root{ --rand:32px; --section:96px; --innen:64px; } }
+  @media (min-width:1200px){ :root{ --rand:48px; --section:128px; --innen:64px; } }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:80px}
+  body{margin:0; overflow-x:clip; background:var(--parkett); color:var(--tinte); font:400 16px/1.6 var(--text); -webkit-font-smoothing:antialiased}
+  @media (min-width:768px){ body{font-size:17px} }
+  @media (min-width:1200px){ body{font-size:18px} }
+  img{max-width:100%; display:block}
+  a{color:var(--blau); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--blau); outline-offset:2px; border-radius:4px}
+  .auf-blau :focus-visible,.auf-tinte :focus-visible{outline-color:var(--kreide)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- Typo: Unbounded 800 nur H1 (+ Footer-Logo), H2 Unbounded 500 ---------- */
+  h1,h2{font-family:var(--head); margin:0}
+  h1{font-weight:800; font-size:40px; line-height:1.05; letter-spacing:-.02em}
+  h2{font-weight:500; font-size:28px; line-height:1.12; letter-spacing:-.02em}
+  h3{font:700 20px/1.3 var(--text); margin:0}
+  .lead{font-size:18px; line-height:1.5}
+  .klein{font-size:14px; line-height:1.5}
+  @media (min-width:768px){ h1{font-size:56px} h2{font-size:34px} h3{font-size:22px} .lead{font-size:20px} }
+  @media (min-width:1200px){ h1{font-size:72px} h2{font-size:40px} h3{font-size:24px} .lead{font-size:22px} }
+  p{margin:0}
+  .textbreite{max-width:640px}
+
+  /* ---------- Raster ---------- */
+  .wrap{max-width:var(--max); margin-inline:auto; padding-inline:var(--rand)}
+  main > section + section{margin-top:var(--section)}
+  .auf-blau{background:var(--blau); color:var(--kreide)}
+  .auf-blau a{color:var(--kreide)}
+  .auf-blau a.btn-cta{color:var(--tinte)}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 28px;
+       border-radius:999px; font:700 17px/1 var(--text); text-decoration:none; border:2px solid transparent; cursor:pointer;
+       transition:transform .15s ease-out, filter .15s ease-out, background-color .15s}
+  @media (min-width:768px){ .btn{min-height:56px; font-size:18px} }
+  .btn:hover{transform:translateY(-2px); filter:brightness(.96)}
+  .btn-cta{background:var(--orange); color:var(--tinte)}
+  .btn-zwei{background:transparent; color:var(--tinte); border-color:var(--tinte)}
+  .auf-blau .btn-zwei,.auf-tinte .btn-zwei{color:var(--kreide); border-color:var(--kreide)}
+  .btn-app{background:var(--blau); color:var(--kreide); min-height:48px; font-size:15px; padding:0 18px; width:100%}
+  .btn-app[disabled]{cursor:default; transform:none; filter:none; opacity:.55}
+  @media (max-width:767px){ .btn-voll{width:100%} .btn{padding:0 16px; font-size:16px; white-space:nowrap} }
+
+  /* ---------- Kopfzeile ---------- */
+  .kopf{position:sticky; top:0; z-index:20; background:var(--parkett); transition:box-shadow .2s}
+  .kopf .wrap{transition:transform .3s ease-out, box-shadow .3s, border-radius .3s, background-color .3s, height .3s, max-width .3s}
+  /* 6 · Schwebende Kopfzeile als Pille */
+  .kopf.gescrollt{background:transparent}
+  .kopf.gescrollt .wrap{background:var(--kreide); border-radius:999px; box-shadow:0 8px 24px rgba(20,22,26,.12); transform:translateY(8px); height:56px; margin-inline:8px; padding-inline:16px 4px}
+  @media (min-width:768px){ .kopf.gescrollt .wrap{transform:translateY(12px); height:60px; max-width:calc(var(--max) - 2 * var(--rand)); margin-inline:max(var(--rand), calc((100% - var(--max)) / 2 + var(--rand))); padding-inline:24px 8px} }
+  .kopf .wrap{height:64px; display:flex; align-items:center; justify-content:space-between}
+  @media (min-width:768px){ .kopf .wrap{height:72px} }
+
+  /* Kopfzeile liegt oben auf dem Hero-Bild (03.12., Wunsch der Nutzerin); beim Scrollen wird sie zur weißen Pille */
+  .kopf:not(.gescrollt){background:transparent}
+  .kopf :is(.logo,.nav a,.menue-knopf){transition:color .3s, background-color .3s, border-color .3s}
+  .kopf:not(.gescrollt) :is(.logo,.nav a:not(.btn),.menue-knopf){color:var(--kreide)}
+  .kopf:not(.gescrollt) .nav a:not(.btn):hover{color:var(--kreide); opacity:.8}
+  .kopf:not(.gescrollt) .nav .btn-zwei{color:var(--kreide); border-color:var(--kreide)}
+  .kopf:not(.gescrollt) .nav .btn-zwei:hover{background:var(--kreide); color:var(--tinte)}
+  .kopf:not(.gescrollt) :focus-visible{outline-color:var(--kreide)}
+  body:has(.menue.offen) .kopf{background:var(--parkett)}
+  body:has(.menue.offen) .kopf :is(.logo,.menue-knopf){color:var(--tinte)}
+  .hero{margin-top:-64px}
+  @media (min-width:1000px){ :root .ph-tag{left:12px; right:auto} }
+  @media (min-width:768px){ .hero{margin-top:-72px} }
+  .hero-bild::before{content:""; position:absolute; inset:0 0 auto 0; height:140px; z-index:1; pointer-events:none; background:linear-gradient(rgba(20,22,26,.6), rgba(20,22,26,0))}
+  .logo{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--tinte)}
+  .logo-icon{width:28px; height:28px; display:block; flex:none}
+  .logo-wort{font:800 19px/1 var(--head); letter-spacing:-.02em}
+  .logo-wort::after{content:""; display:inline-block; width:11px; height:4px; background:var(--orange); margin-left:3px}
+  @media (min-width:768px){ .logo-icon{width:32px;height:32px} .logo-wort{font-size:22px} }
+  .nav{display:none}
+  .nav ul{display:flex; gap:32px; list-style:none; margin:0; padding:0}
+  .nav a{font:600 16px/1 var(--text); color:var(--tinte); text-decoration:none; padding:8px 0}
+  .nav a:hover{color:var(--blau)}
+  .nav .btn{min-height:48px; font-size:16px; padding:0 22px}
+  .menue-knopf{width:48px; height:48px; display:grid; place-items:center; background:none; border:0; color:var(--tinte); cursor:pointer; margin-right:-12px}
+  @media (min-width:900px){ .nav{display:flex; align-items:center; gap:32px} .menue-knopf{display:none} }
+  .menue{position:fixed; inset:64px 0 0 0; background:var(--parkett); padding:16px var(--rand) 24px; display:none; flex-direction:column; z-index:19}
+  .menue.offen{display:flex}
+  .menue a.punkt{font:700 20px/56px var(--text); color:var(--tinte); text-decoration:none; border-bottom:1px solid var(--linie)}
+  .menue .btn{margin-top:auto}
+
+  /* ---------- iPhone ---------- */
+  .iphone{position:relative; width:300px; aspect-ratio:9/19.5; border-radius:54px; background:#1E2024; padding:11px;
+          box-shadow:inset 0 0 0 2px #3A3D44, 0 32px 64px -16px rgba(20,22,26,.35)}
+  .iphone::before,.iphone::after{content:""; position:absolute; background:#2A2D33; border-radius:2px}
+  .iphone::before{left:-3px; top:120px; width:3px; height:64px; box-shadow:0 84px 0 #2A2D33}
+  .iphone::after{right:-3px; top:160px; width:3px; height:96px}
+  .bildschirm{position:relative; height:100%; border-radius:44px; background:var(--kreide); overflow:hidden; color:var(--tinte); display:flex; flex-direction:column}
+  .insel{position:absolute; top:11px; left:50%; transform:translateX(-50%); width:92px; height:28px; border-radius:20px; background:#0B0C0E; z-index:3}
+  .statusleiste{display:flex; justify-content:space-between; align-items:center; padding:15px 26px 0 30px; height:46px; font:600 14px/1 var(--text); flex:none}
+  .statusleiste svg{display:block}
+  .homebalken{position:absolute; bottom:8px; left:50%; transform:translateX(-50%); width:110px; height:5px; border-radius:5px; background:var(--tinte); opacity:.85}
+  .app{flex:1; display:flex; flex-direction:column; padding:10px 16px 24px; min-height:0}
+  .app-titel{font:700 22px/1.15 var(--text); letter-spacing:-.01em; margin:4px 0 2px}
+  .app-unter{font-size:13px; color:var(--grau)}
+
+  /* Demo-Karte im Handy */
+  .demo{position:relative}
+  .zahl-zeile{position:relative; display:flex; align-items:baseline; gap:8px; margin:10px 0 2px}
+  .zahl-zeile .zahl{font:500 30px/1 var(--head); letter-spacing:-.02em}
+  .zahl-zeile .zahl s{color:var(--grau); font-size:20px; margin-right:6px}
+  .absagen{position:relative; font-size:13px; color:var(--grau); margin-bottom:10px; min-height:24px}
+  .demo.fertig .absagen .absage-text{visibility:hidden}
+  .bloecke{list-style:none; margin:0 0 8px; padding:0; display:grid; gap:4px}
+  .bloecke li > span{min-width:0}
+  .bloecke li{display:flex; justify-content:space-between; align-items:center; min-height:50px; gap:8px; font-size:13px; line-height:1.3; padding:9px 12px; border-radius:12px; background:var(--parkett); transition:background-color .5s, box-shadow .5s, opacity .4s}
+  .bloecke li em{font-style:normal; color:var(--grau); white-space:nowrap}
+  .bloecke li.weg{text-decoration:line-through; opacity:.45}
+  .bloecke li.neu{box-shadow:inset 3px 0 0 var(--blau); background:#E8EEFC}
+  .ue-name{display:block; font-weight:700}
+  .ue-info{display:block; font-size:12px; color:var(--grau); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bloecke li.neu .ue-info{color:var(--blau); font-weight:600}
+  .karte-fuss{margin-top:auto}
+  .marker{position:absolute; left:0; top:-2px; font-family:var(--marker); color:var(--orange); -webkit-text-stroke:1px var(--orange); font-size:24px; line-height:1; transform:rotate(-6deg) scale(.9); opacity:0; transition:opacity .3s .5s, transform .3s .5s; pointer-events:none}
+  .demo.fertig .marker{opacity:1; transform:rotate(-6deg) scale(1)}
+  .meldung{display:flex; visibility:hidden; align-items:center; gap:6px; font-weight:700; font-size:14px; color:var(--blau); margin-bottom:6px}
+  .demo.fertig .meldung{visibility:visible}
+
+  /* ---------- 1 Hero als Bildfläche randlos über die ganze Breite (Version 6, Referenz Tonal; randlos auf Wunsch der Nutzerin) ---------- */
+  :root{--kachel-innen:max(var(--rand), calc((100vw - var(--max)) / 2 + var(--rand)))}
+  .hero-kachel{position:relative; background:var(--blau); display:flex; flex-direction:column}
+  .hero-bild{position:relative; overflow:hidden; aspect-ratio:16/10; background:#2a2d33}
+  .hero-bild img{width:100%; height:100%; object-fit:cover}
+  .ph-tag{position:absolute; bottom:12px; right:12px; z-index:2; background:rgba(255,255,255,.92); color:var(--tinte); border-radius:999px; padding:4px 10px; font:600 12px/1.3 var(--text); max-width:calc(100% - 24px)}
+  .hero-text{position:relative; z-index:1; padding:32px 24px 0}
+  .hero h1{max-width:15ch}
+  @media (max-width:767px){ .hero h1{font-size:34px; max-width:none} }
+  .hero-text .lead{max-width:32ch; margin-top:20px}
+  .knoepfe{display:flex; flex-wrap:wrap; gap:16px; margin-top:32px}
+  .hero-klein{margin-top:16px; font-size:15px; color:rgba(255,255,255,.85)}
+  .hero-handy{position:relative; z-index:2; align-self:center; margin:40px 0 32px}
+  .hero .iphone{width:280px}
+  @media (max-width:767px){
+    .hero .iphone{aspect-ratio:auto}
+    .hero .bildschirm{height:auto; min-height:0}
+  }
+  /* Handy + Tablet: wie vor der Kopfzeile auf dem Bild – Parkett-Leiste, Foto als Streifen, Text auf Blau, Handy darunter (Wunsch der Nutzerin) */
+  @media (min-width:768px){ .hero-bild{aspect-ratio:16/9} .hero-text{padding:48px 48px 0} }
+  @media (max-width:999px){
+    .hero{margin-top:0}
+    .hero-bild::before{display:none}
+    .kopf:not(.gescrollt){background:var(--parkett)}
+    .kopf:not(.gescrollt) :is(.logo,.nav a:not(.btn),.menue-knopf){color:var(--tinte)}
+    .kopf:not(.gescrollt) :focus-visible{outline-color:var(--blau)}
+    /* H1 liegt unten auf dem Foto, der Rest folgt auf Blau */
+    .hero-kachel{display:grid; grid-template-columns:100%}
+    .hero-text{display:contents}
+    .hero-bild{grid-area:1/1; aspect-ratio:4/5}
+    .hero-bild::after{content:""; position:absolute; inset:0; background:linear-gradient(rgba(20,22,26,0) 35%, rgba(20,22,26,.72))}
+    .hero h1{grid-area:1/1; align-self:end; position:relative; z-index:1; padding:0 var(--rand) 28px}
+    .hero-text > :not(h1){margin-inline:var(--rand)}
+    .hero-text .lead{margin-top:28px}
+    .hero-handy{grid-row:auto}
+    .ph-tag{bottom:auto; top:12px}
+  }
+  @media (min-width:768px) and (max-width:999px){ .hero-bild{aspect-ratio:16/10} .hero h1{padding:0 48px 40px} .hero-text > :not(h1){margin-inline:48px} }
+  @media (min-width:1000px){
+    .hero-kachel{display:grid; grid-template-columns:var(--kachel-innen) 7fr 5fr var(--kachel-innen); min-height:min(792px, calc(100vh - 24px)); background:#2a2d33}
+    .hero-bild{position:absolute; inset:0; aspect-ratio:auto}
+    .hero-bild::after{content:""; position:absolute; inset:0; background:rgba(20,22,26,.52)}
+    .hero-text{grid-column:2; align-self:center; padding:96px 32px 96px 0}
+    .hero-handy{grid-column:3; align-self:end; justify-self:center; margin:0 0 -96px}
+    .hero .iphone{width:300px}
+    .hero h1{font-size:56px; max-width:none}
+    .hero + section{margin-top:calc(var(--section) + 96px)}
+  }
+
+  /* ---------- 1 Hero als runde Bild-Kachel mit Rand (Version 13, passt zu den Karten darunter; alter Stand mit ?hero=a) ---------- */
+  html:not(.hero-a) .hero{max-width:var(--max); margin:8px auto 0; padding-inline:12px}
+  html:not(.hero-a) .hero-kachel{border-radius:24px; overflow:hidden}
+  html:not(.hero-a) .hero-bild img{filter:brightness(1.25) saturate(1.1) sepia(.12)}
+  @media (min-width:768px){ html:not(.hero-a) .hero{padding-inline:var(--rand)} html:not(.hero-a) .hero-kachel{border-radius:32px} }
+  @media (min-width:1000px){
+    html:not(.hero-a) .hero{margin-top:8px}
+    html:not(.hero-a) .kopf:not(.gescrollt){background:var(--parkett)}
+    html:not(.hero-a) .kopf:not(.gescrollt) :is(.logo,.nav a:not(.btn),.menue-knopf){color:var(--tinte)}
+    html:not(.hero-a) .kopf:not(.gescrollt) .nav .btn-zwei{color:var(--tinte); border-color:var(--tinte)}
+    html:not(.hero-a) .kopf:not(.gescrollt) .nav .btn-zwei:hover{background:var(--tinte); color:var(--kreide)}
+    html:not(.hero-a) .kopf:not(.gescrollt) :focus-visible{outline-color:var(--blau)}
+    html:not(.hero-a) .hero-bild::before{display:none}
+    html:not(.hero-a) .hero-kachel{grid-template-columns:64px 7fr 5fr 64px; min-height:min(720px, calc(100vh - 104px)); overflow:visible}
+    html:not(.hero-a) .hero-bild{border-radius:32px}
+    html:not(.hero-a) .hero-bild::after{background:linear-gradient(90deg, rgba(20,22,26,.66) 0%, rgba(20,22,26,.38) 50%, rgba(20,22,26,.08) 100%)}
+    html:not(.hero-a) .hero-text{padding:72px 32px 72px 0}
+    html:not(.hero-a) .hero h1{font-size:52px}
+  }
+
+  /* Hero mobil + Tablet hell: Foto-Kachel mit H1, Text und Buttons auf Parkett, kein Blau, kein Handy (Wunsch der Nutzerin) */
+  @media (max-width:999px){
+    html:not(.hero-a) .hero{padding-inline:var(--rand)}
+    html:not(.hero-a) .hero-kachel{background:transparent; color:var(--tinte); border-radius:0; overflow:visible}
+    html:not(.hero-a) .hero-bild{border-radius:24px; overflow:hidden; aspect-ratio:4/5}
+    html:not(.hero-a) .hero h1{color:var(--kreide); padding:0 20px 24px}
+    html:not(.hero-a) .hero-text > :not(h1){margin-inline:0}
+    html:not(.hero-a) .hero-text .lead{margin-top:24px; color:var(--tinte); max-width:none}
+    html:not(.hero-a) .hero .knoepfe{margin-top:24px}
+    html:not(.hero-a) .hero a{color:var(--tinte)}
+    html:not(.hero-a) .hero .btn-zwei{color:var(--tinte); border-color:var(--tinte)}
+    html:not(.hero-a) .hero-klein{color:var(--grau)}
+    html:not(.hero-a) .hero :focus-visible{outline-color:var(--blau)}
+    html:not(.hero-a) .hero-handy{display:none}
+  }
+  @media (min-width:768px) and (max-width:999px){ html:not(.hero-a) .hero-bild{aspect-ratio:16/10} html:not(.hero-a) .hero h1{padding:0 40px 36px} }
+
+  /* ---------- 3 Problem: „Kommt dir das bekannt vor?“ – vier Karten mit Mini-Bild, nur Probleme (Version 11, Variante B) ---------- */
+
+  /* Mini-Bilder (in A und B gleich) */
+  .mini{background:var(--kreide); border-radius:16px; box-shadow:var(--schatten); padding:14px; font-size:13px; line-height:1.35; min-height:132px; display:flex; flex-direction:column; justify-content:center; gap:8px}
+  .mini-suche .feld{display:flex; align-items:center; gap:8px; border:1px solid var(--linie); border-radius:999px; padding:8px 12px; color:var(--tinte)}
+  .mini-suche .feld svg{flex:none; color:var(--grau)}
+  .mini-suche .zeile{height:8px; border-radius:4px; background:var(--parkett)}
+  .mini-suche .zeile.kurz{width:60%}
+  .mini-chat .blase{background:var(--parkett); border-radius:4px 14px 14px 14px; padding:6px 10px; max-width:92%}
+  .mini-chat .blase:nth-child(2){margin-left:10%}
+  .mini-chat b{display:block; font-size:11px; color:var(--blau)}
+  .mini-frage{align-items:flex-start}
+  .mini-frage .kind{display:flex; align-items:flex-end; gap:8px}
+  .mini-frage .kopf-kreis{flex:none; width:28px; height:28px; border-radius:50%; background:var(--blau); color:var(--kreide); display:grid; place-items:center; font:500 12px var(--head)}
+  .mini-frage .blase{background:var(--parkett); border-radius:14px 14px 14px 4px; padding:8px 12px; font-weight:600}
+  .mini-wieder ol{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+  .mini-wieder li{display:flex; justify-content:space-between; gap:8px; background:var(--parkett); border-radius:8px; padding:5px 10px}
+  .mini-wieder li span{color:var(--grau)}
+  .mini-wieder li.heute{background:#FFE7DD; font-weight:700}
+  .mini-wieder li.heute span{color:var(--orange)}
+
+  /* Vier Karten, je ein Problem */
+  .vier{list-style:none; margin:40px 0 0; padding:0; display:grid; gap:16px}
+  @media (min-width:700px){ .vier{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:1100px){ .vier{grid-template-columns:repeat(4,1fr); gap:20px; margin-top:56px} }
+  .vier > li{background:var(--kreide); border-radius:24px; box-shadow:var(--schatten); padding:20px; display:flex; flex-direction:column; gap:16px; transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s}
+  .vier .mini{background:var(--parkett); box-shadow:none}
+  .vier .mini .blase,.vier .mini li,.vier .mini .zeile{background:var(--kreide)}
+  .vier .mini li.heute{background:#FFE7DD}
+  .vier h3{font:500 20px/1.2 var(--head); letter-spacing:-.01em}
+  .vier p{font-size:16px; color:var(--grau)}
+  .vier q{quotes:"„" "“"}
+  @media (hover:hover){ .vier > li:hover{transform:translateY(-4px); box-shadow:0 18px 36px -12px rgba(20,22,26,.16)} }
+
+  /* Brücke zur Lösung */
+  .bruecke{display:flex; align-items:flex-start; gap:16px; margin-top:48px; color:var(--blau)}
+  .bruecke-pfeil{width:52px; height:64px; flex:none}
+  .bruecke p{font:500 22px/1.25 var(--head); letter-spacing:-.01em; color:var(--tinte)}
+  @media (min-width:768px){ .bruecke{margin-top:64px} .bruecke-pfeil{width:72px; height:88px} .bruecke p{font-size:30px} }
+  .js .bruecke-pfeil path{stroke-dasharray:200; stroke-dashoffset:200; transition:stroke-dashoffset .8s cubic-bezier(.6,0,.2,1)}
+  .js .bruecke-pfeil path + path{transition-delay:.7s; transition-duration:.3s}
+  .js .bruecke p{opacity:0; transform:translateX(-12px); transition:opacity .5s .5s, transform .5s .5s cubic-bezier(.2,.8,.2,1)}
+  .js .bruecke.an .bruecke-pfeil path{stroke-dashoffset:0}
+  .js .bruecke.an p{opacity:1; transform:none}
+
+  .foto{border-radius:16px; overflow:hidden; background:var(--linie)}
+  .foto img{width:100%; height:100%; object-fit:cover}
+
+  /* ---------- 3 So geht's: Sticky-Scroll (Referenz Fintra) ---------- */
+  /* Start-Bildschirm im Handy (Schritt 1) */
+  /* ---------- So geht's: drei Schritte (Handy zeigt die Galerie darunter) ---------- */
+  .ablauf-raster{margin-top:48px}
+  .ablauf-schritte{list-style:none; margin:0; padding:0}
+  .schritt{padding:32px 0; border-top:1px solid var(--linie)}
+  .schritt .nr{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--blau); color:var(--kreide); font:700 16px/1 var(--text); margin-bottom:20px}
+  .schritt h3{font-size:24px}
+  .schritt p{margin-top:12px; max-width:44ch}
+  @media (min-width:900px){
+    .ablauf-schritte{display:grid; grid-template-columns:repeat(3,1fr); gap:32px}
+    .schritt{border-top-width:2px; padding:32px 0 0}
+    .schritt h3{font-size:26px; line-height:1.2}
+    .schritt p{font-size:18px}
+  }
+  .felder{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:12px 0}
+  .felder div{background:var(--parkett); border-radius:10px; padding:8px}
+  .felder span{display:block; font-size:11px; color:var(--grau)}
+  .felder b{font-size:13px; white-space:nowrap}
+  .uebung-kopf{background:var(--blau); color:var(--kreide); border-radius:16px; padding:14px; margin:8px 0 12px}
+  .uebung-kopf b{display:block; font-size:16px; line-height:1.25}
+  .uebung-kopf span{font-size:12px; opacity:.85}
+  .erklaerung{display:grid; gap:10px; font-size:13px; line-height:1.4}
+  .erklaerung h4{margin:0 0 2px; font:700 12px/1.2 var(--text); color:var(--grau)}
+  .erklaerung .sag{background:var(--parkett); border-radius:12px; padding:10px 12px; font-weight:600}
+  .unter-demo{display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; margin-top:48px}
+
+  /* ---------- 4 Beweise (Referenz Fintra: große weiße Karten) ---------- */
+  .beweise-kopf{display:grid; gap:16px}
+  .beweise-kopf .lead{color:var(--grau)}
+  @media (min-width:900px){ .beweise-kopf{grid-template-columns:6fr 6fr; align-items:end; gap:64px} }
+  .beweise-raster{display:grid; gap:16px; margin-top:48px}
+  @media (min-width:900px){ .beweise-raster{grid-template-columns:4fr 8fr; gap:24px} }
+  .beweise-raster .foto{min-height:320px}
+  .karten{display:grid; gap:16px}
+  @media (min-width:600px){ .karten{grid-template-columns:1fr 1fr; gap:24px} }
+  .karte{background:var(--kreide); border-radius:16px; box-shadow:var(--schatten); padding:24px; display:flex; flex-direction:column}
+  @media (min-width:768px){ .karte{border-radius:20px; padding:32px} }
+  .karte-oben{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; font-size:15px; color:var(--grau)}
+  .karte-oben svg{flex:none; color:var(--tinte)}
+  .karte .gross{font:500 34px/1.05 var(--head); letter-spacing:-.02em; display:block; margin:40px 0 12px}
+  @media (min-width:1200px){ .karte .gross{font-size:44px} }
+  .karte .aussage{font:500 24px/1.25 var(--head); letter-spacing:-.01em; margin-top:40px}
+  .quelle{display:block; margin-top:auto; padding-top:16px; font-size:14px; color:var(--grau)}
+  .karte-breit{grid-column:1/-1}
+  .grundsaetze{list-style:none; margin:20px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+  .grundsaetze li{padding:8px 14px; border-radius:999px; background:var(--parkett); font-weight:600; font-size:15px}
+  .fachbeirat{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:12px}
+  .fachbeirat li{display:flex; align-items:center; gap:12px}
+  .fachbeirat .kuerzel{flex:none; width:48px; height:48px; border-radius:50%; background:var(--parkett); display:grid; place-items:center; font:700 15px/1 var(--text)}
+  .fachbeirat b{display:block; font-size:17px}
+  .fachbeirat small{display:block; font-size:14px; color:var(--grau)}
+
+  /* ---------- Platzhalter ---------- */
+
+  /* ---------- 5 Über uns ---------- */
+
+  /* ---------- 6 FAQ ---------- */
+  .faq-raster{display:grid; gap:32px}
+  @media (min-width:900px){ .faq-raster{grid-template-columns:4fr 8fr; gap:64px} }
+  .faq details{border-top:1px solid var(--linie)}
+  .faq details:last-of-type{border-bottom:1px solid var(--linie)}
+  .faq summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; padding:16px 0; font:700 18px/1.35 var(--text)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary svg{flex:none; transition:transform .2s}
+  .faq details[open] summary svg{transform:rotate(45deg)}
+  .faq details p{padding:0 0 24px; max-width:60ch}
+  .faq .alle{display:inline-block; margin-top:24px; font-weight:600}
+  .annahme{font-size:14px; color:var(--grau)}
+
+  /* ---------- 7 Haupt-CTA als Bild-Kachel (Version 6, Referenz Tonal) ---------- */
+  .cta-kachel{position:relative; overflow:hidden; background:var(--blau); color:var(--kreide); display:flex; align-items:center; min-height:520px}
+  @media (min-width:768px){ .cta-kachel{min-height:600px} }
+  .cta-bild{position:absolute; inset:0}
+  .cta-bild img{width:100%; height:100%; object-fit:cover}
+  .cta-bild::after{content:""; position:absolute; inset:0; background:rgba(20,22,26,.58)}
+  /* CTA wie der Hero: runde Bild-Kachel mit Rand statt randlos (Version 13) */
+  #start{max-width:var(--max); margin-inline:auto; padding-inline:var(--rand); padding-bottom:var(--section)}
+  .cta-kachel{border-radius:24px}
+  :root .cta-bild .ph-tag{top:auto; bottom:12px}
+  @media (max-width:767px){ .cta-inhalt{padding-block:40px 64px} }
+  @media (min-width:768px){ .cta-kachel{border-radius:32px} .cta-inhalt{padding-inline:64px} }
+  .cta-bild::after{background:linear-gradient(90deg, rgba(20,22,26,.66) 0%, rgba(20,22,26,.4) 55%, rgba(20,22,26,.2) 100%)}
+  .cta-inhalt{position:relative; z-index:1; width:100%; padding-block:var(--innen)}
+  .cta-inhalt h2{max-width:14ch}
+  @media (min-width:1200px){ .cta-inhalt h2{font-size:56px} }
+  .cta-inhalt .lead{margin-top:20px; max-width:34ch}
+  .cta-inhalt .klein{margin-top:16px; color:rgba(255,255,255,.85)}
+  .badges{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+  .badge{display:inline-flex; align-items:center; gap:10px; height:48px; padding:0 16px; border-radius:12px; border:1.5px solid var(--linie-blau); color:var(--kreide); text-decoration:none; font-size:14px; line-height:1.15}
+  .badge b{display:block; font-size:16px}
+
+  /* ---------- 9 Footer ---------- */
+  .fuss{background:var(--tinte); color:rgba(255,255,255,.68); margin-top:0; padding:64px 0 32px}
+  .fuss a{color:var(--kreide)}
+  .fuss-raster{display:grid; gap:32px}
+  @media (min-width:768px){ .fuss-raster{grid-template-columns:repeat(4,1fr); gap:24px} }
+  .fuss h3{font-size:16px; color:var(--kreide); margin-bottom:12px}
+  .fuss ul{list-style:none; margin:0; padding:0; display:grid; gap:4px}
+  .fuss li a{display:inline-block; padding:6px 0; text-decoration:none; font-size:16px}
+  @media (max-width:767px){ .fuss li a{display:inline-flex; align-items:center; min-height:48px; padding:0} }
+  .fuss li a:hover{text-decoration:underline}
+  .fuss .logo{color:var(--kreide)}
+  .fuss .kernsatz{margin-top:16px; font-size:16px; max-width:28ch}
+  .fuss .sozial{display:flex; gap:12px; margin-top:20px; list-style:none; padding:0}
+  .fuss .sozial a{padding:0; min-height:0; width:48px; height:48px; border-radius:50%; border:1.5px solid rgba(255,255,255,.3); display:grid; place-items:center; color:var(--kreide); transition:background-color .15s, border-color .15s}
+  .fuss .sozial a:hover{background:rgba(255,255,255,.1); border-color:var(--kreide)}
+  .fuss .hinweis{margin-top:48px; padding-top:24px; border-top:1px solid rgba(255,255,255,.15); font-size:14px; display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between}
+  .fuss button.link{background:none; border:0; padding:0; color:var(--kreide); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+
+
+  /* ---------- 1 · Startmoment ---------- */
+  .js .hero h1 .wort{display:inline-block; animation:wortRein .55s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i) * 70ms)}
+  @keyframes wortRein{from{opacity:0; transform:translateY(.35em)}}
+  .js .hero-text > :not(h1){animation:sanftRein .6s .35s ease-out both}
+  .js .hero-bild img{animation:bildRein 1.2s ease-out both}
+  @keyframes bildRein{from{opacity:0; transform:scale(1.04)}}
+  @keyframes sanftRein{from{opacity:0; transform:translateY(16px)}}
+  .js .hero-handy .iphone{animation:handyRein .8s .55s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes handyRein{from{opacity:0; transform:translateY(56px) rotate(-8deg)}}
+
+  /* ---------- 3 · Schwebende Kärtchen am Handy ---------- */
+  .hero-handy{position:relative}
+  .schwebe{position:absolute; z-index:3; background:var(--kreide); color:var(--tinte); border-radius:16px; box-shadow:0 12px 32px rgba(20,22,26,.16); padding:12px 14px; display:flex; gap:10px; align-items:center; font-size:14px; line-height:1.3; max-width:210px}
+  .schwebe small{display:block; color:var(--grau); font-size:12px}
+  .schwebe b{font-weight:700}
+  .schwebe .kreis{flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--parkett); color:var(--tinte)}
+  .schwebe-ok .kreis{background:var(--blau); color:var(--kreide)}
+  .schwebe-ok{right:-8px; bottom:120px; opacity:0; transform:translateY(12px) scale(.96); transition:opacity .35s ease-out, transform .35s cubic-bezier(.2,.8,.2,1)}
+  .schwebe-ok.an{opacity:1; transform:none}
+  @keyframes schwebeRein{from{opacity:0; transform:translateY(12px) scale(.96)}}
+  @media (max-width:999px){ .schwebe-ok{display:none} }
+  @media (min-width:1000px){ .schwebe-ok{right:-96px; bottom:122px} }
+
+  /* ---------- 2 · Demo-Knopf „Nochmal ansehen“ ---------- */
+  .btn-app.nochmal{background:transparent; color:var(--blau); border-color:var(--blau)}
+
+  /* ---------- 5 · Foto zieht beim Scrollen auf ---------- */
+
+  /* ---------- 7 · Feinschliff ---------- */
+  .icon-kreis{flex:none; width:48px; height:48px; border-radius:50%; background:var(--blau); color:var(--kreide); display:grid; place-items:center}
+  .karte-oben .icon-kreis svg{color:var(--kreide)}
+  .js .karten .karte.sichtbar{transition:transform .2s ease-out, opacity .3s}
+  .js .karten .karte.sichtbar:hover{transform:translateY(-4px)}
+  :root{interpolate-size:allow-keywords}
+  .faq details::details-content{block-size:0; overflow:clip; transition:block-size .3s ease-out, content-visibility .3s allow-discrete}
+  .faq details[open]::details-content{block-size:auto}
+
+
+
+
+  /* ---------- 4 · Funktionen: Bento (Version 8, Premium-Element) ---------- */
+  .funk-kopf,.problem-kopf,.ablauf-kopf,.preise-kopf{display:grid; gap:16px}
+  @media (min-width:900px){ .funk-kopf,.problem-kopf,.ablauf-kopf,.preise-kopf{grid-template-columns:7fr 5fr; gap:64px; align-items:end} }
+  .funk-kopf .lead,.problem-kopf .lead,.ablauf-kopf .lead,.preise-kopf .lead{color:var(--grau)}
+  .bento{list-style:none; margin:40px 0 0; padding:0; display:grid; gap:16px}
+  @media (min-width:768px){ .bento{grid-template-columns:1fr 1fr; gap:20px} .k-gross{grid-column:span 2} .k-alter{grid-column:span 2} .k-erklaert{grid-column:span 2} }
+  @media (min-width:1000px){
+    .bento{grid-template-columns:repeat(3,1fr); grid-template-areas:"a a b" "a a c" "d e e"; gap:24px}
+    .k-gross{grid-area:a} .k-umplanen{grid-area:b} .k-erklaert{grid-area:c} .k-alter{grid-area:d; grid-column:auto} .k-daten{grid-area:e}
+  }
+  .kachel{position:relative; isolation:isolate; overflow:hidden; background:var(--kreide); border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:8px; box-shadow:var(--schatten);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s}
+  @media (min-width:768px){ .kachel{border-radius:24px; padding:32px} }
+  .kachel.auf-blau{background:var(--blau)}
+  .kachel::before{content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(29,79,209,.10), transparent 60%)}
+  .kachel.auf-blau::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.16), transparent 60%)}
+  .kachel p{color:var(--grau); max-width:42ch}
+  .kachel.auf-blau p{color:rgba(255,255,255,.82)}
+  .k-bild{flex:1; min-height:120px; display:grid; place-items:center; margin-bottom:16px}
+  @media (hover:hover){
+    .kachel:hover{transform:translateY(-4px); box-shadow:0 20px 40px -12px rgba(20,22,26,.18)}
+    .kachel:hover::before{opacity:1}
+  }
+
+  /* a · Übungs-Stapel fächert auf */
+  .k-gross .k-bild{min-height:200px}
+  @media (min-width:1000px){ .k-gross .k-bild{min-height:280px} }
+  @media (min-width:1000px){ .k-gross .stapel{width:440px; height:300px} .k-gross .uebung{padding:18px 20px} .k-gross .uebung b{font-size:17px} }
+  .stapel{position:relative; width:min(100%,360px); height:220px}
+  .uebung{position:absolute; left:0; right:0; top:50%; display:flex; align-items:center; gap:14px; background:var(--kreide); border:1px solid var(--linie); border-radius:16px; padding:14px 16px; box-shadow:0 10px 24px -10px rgba(20,22,26,.25);
+    transform:translateY(-50%) translateY(var(--y0)) rotate(var(--r0)); transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .uebung:nth-child(1){--y0:-46px; --r0:-3deg; --y1:-84px; --r1:0deg; z-index:1}
+  .uebung:nth-child(2){--y0:0px;  --r0:2deg;  --y1:0px;   --r1:0deg;  z-index:2}
+  .uebung:nth-child(3){--y0:46px; --r0:-2deg; --y1:84px;  --r1:0deg;  z-index:3}
+  .kachel:hover .uebung,.kachel.aktiv .uebung{transform:translateY(-50%) translateY(var(--y1)) rotate(var(--r1)) scale(1.03)}
+  .kachel:hover .uebung .ok,.kachel.aktiv .uebung .ok{background:var(--blau); color:var(--kreide)}
+  .uebung .ok{transition:background-color .3s .2s, color .3s .2s}
+  .uebung .min{flex:none; width:44px; height:44px; border-radius:12px; background:var(--parkett); display:grid; place-items:center; font:700 14px/1 var(--text)}
+  .uebung b{display:block; font-size:15px; line-height:1.25}
+  .uebung small{display:block; font-size:13px; color:var(--grau)}
+  .uebung .ok{margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:4px; font:700 12px/1 var(--text); color:var(--blau); background:rgba(29,79,209,.08); border-radius:999px; padding:6px 10px}
+
+  @media (max-width:767px){
+    .stapel{height:190px}
+    .uebung{padding:12px 14px; gap:12px}
+    .uebung small{display:none}
+    .uebung .min{width:38px; height:38px; font-size:13px}
+    .uebung .ok{font-size:0; gap:0; padding:7px}
+    .uebung:nth-child(1){--y0:-34px; --y1:-64px} .uebung:nth-child(3){--y0:34px; --y1:64px}
+  }
+
+  /* b · 14 → 11 */
+  .zahl-wechsel{display:grid; justify-items:center; gap:6px}
+  .zahl-paar{display:grid; font:500 72px/1 var(--head); letter-spacing:-.03em}
+  .zahl-paar s,.zahl-paar b{grid-area:1/1; font-weight:500; text-align:center}
+  .zahl-paar s{text-decoration:line-through; text-decoration-thickness:5px; text-decoration-color:transparent; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .4s, text-decoration-color .2s}
+  .zahl-paar b{color:var(--blau); opacity:0; transform:translateY(24px); transition:opacity .35s .15s, transform .45s .15s cubic-bezier(.2,.8,.2,1)}
+  .zahl-wechsel small{font:600 14px/1.2 var(--text); color:var(--grau)}
+  .kachel:hover .zahl-paar s,.kachel.aktiv .zahl-paar s{text-decoration-color:var(--orange); transform:translate(-70%,-45%) scale(.45); opacity:.55}
+  .kachel:hover .zahl-paar b,.kachel.aktiv .zahl-paar b{opacity:1; transform:none}
+
+  /* c · Erklär-Bausteine leuchten nacheinander auf */
+  /* Funktionen auf weißem Streifen über die ganze Breite, Kacheln in Parkett (Wechsel Problem → Lösung spürbar) */
+  .funktionen{background:var(--kreide); box-shadow:0 0 0 100vmax var(--kreide); clip-path:inset(0 -100vmax); padding-block:var(--section)}
+  .funktionen .kachel{background:var(--parkett); box-shadow:none}
+  .funktionen .alter{background:var(--kreide)}
+  .funktionen .alter i{background:var(--parkett)}
+  .bausteine{list-style:none; margin:0; padding:0; display:grid; gap:8px; width:100%}
+  .bausteine li{display:flex; align-items:center; gap:10px; border:1.5px solid var(--linie); border-radius:12px; padding:10px 14px; font:600 15px/1.2 var(--text); transition:background-color .3s, color .3s, border-color .3s}
+  .bausteine li:nth-child(2){transition-delay:.12s} .bausteine li:nth-child(3){transition-delay:.24s}
+  .kachel:hover .bausteine li,.kachel.aktiv .bausteine li{background:var(--blau); color:var(--kreide); border-color:var(--blau)}
+  .bausteine li svg{flex:none}
+
+  /* d · Alter: Pille wandert */
+  .alter{position:relative; display:grid; grid-template-columns:repeat(3,1fr); background:var(--parkett); border-radius:999px; padding:4px; width:100%; max-width:320px}
+  .alter span{position:relative; z-index:1; text-align:center; font:600 14px/1 var(--text); padding:12px 4px}
+  .alter i{position:absolute; top:4px; bottom:4px; left:4px; width:calc((100% - 8px) / 3); border-radius:999px; background:var(--kreide); box-shadow:0 2px 8px rgba(20,22,26,.15); transform:translateX(100%)}
+  .kachel:hover .alter i{animation:alter-wandern 3s cubic-bezier(.2,.8,.2,1) infinite}
+  .kachel.aktiv .alter i{animation:alter-wandern 3s cubic-bezier(.2,.8,.2,1) 1}
+  @keyframes alter-wandern{0%,22%{transform:translateX(0)} 33%,55%{transform:translateX(100%)} 66%,88%{transform:translateX(200%)} 100%{transform:translateX(100%)}}
+
+  /* e · Vereins-Übung mit Namen */
+
+  /* f · Datenschutz: Schloss schließt */
+  .daten-pille{display:inline-flex; align-items:center; gap:12px; border:1.5px solid var(--linie); border-radius:999px; padding:10px 20px 10px 12px; font:600 16px/1 var(--text)}
+  .daten-pille .icon-kreis{width:40px; height:40px}
+  .buegel{transform:translateY(-3px); transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .kachel:hover .buegel,.kachel.aktiv .buegel{transform:none}
+  .daten-zeile{display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:8px}
+  .geraete{display:flex; gap:10px; color:var(--grau); margin-left:8px}
+  .geraete.eingaben{font-size:14px; font-weight:600}
+
+  /* ---------- Bild-Platzhalter (bis echte Fotos da sind) ---------- */
+  .ph-bild{position:relative; margin:0; border-radius:24px; overflow:hidden; display:grid; place-items:center; color:rgba(20,22,26,.28); background:linear-gradient(135deg,#E9E1D4,#D9CDBB)}
+  .ph-problem{aspect-ratio:4/3; margin-top:40px}
+  @media (min-width:768px){ .ph-problem{aspect-ratio:16/5} }
+  .ph-problem + .vier{margin-top:24px}
+  .ph-band{aspect-ratio:4/5}
+  @media (min-width:768px){ .ph-band{aspect-ratio:21/8} }
+  .avatar{background:linear-gradient(135deg,#E9E1D4,#D9CDBB)}
+  /* Galerie-Feinschliff */
+  .chips span{white-space:nowrap; font-size:11px; padding:5px 9px}
+  .bloecke .gp{flex:none; font-size:10px; padding:3px 6px}
+
+  /* ---------- 6 · Screens: ein Handy, durch die App wischen ---------- */
+  .screens-raster{display:grid; gap:40px; justify-items:center}
+  .screens-text{justify-self:stretch}
+  @media (min-width:900px){ .screens-raster{grid-template-columns:6fr 6fr; gap:64px; align-items:center} .screens-handy{justify-self:center} }
+  .screens-text .lead{color:var(--grau); margin-top:12px}
+  .seiten-info{margin-top:32px; min-height:96px}
+  .seiten-info h3{font-size:24px}
+  .seiten-info p{margin-top:8px; font-size:17px; color:var(--grau); max-width:38ch}
+  .seite-text.an{animation:textEin .35s ease-out}
+  @keyframes textEin{from{opacity:0; transform:translateY(6px)}}
+  .seiten-steuerung{display:flex; align-items:center; gap:16px; margin-top:24px}
+  .seiten-punkte{display:flex; gap:8px}
+  .seiten-punkte span{width:8px; height:8px; border-radius:999px; background:var(--linie); transition:width .3s, background-color .3s}
+  .seiten-punkte span.an{width:24px; background:var(--blau)}
+  .pfeil{width:52px; height:52px; border-radius:50%; border:1.5px solid var(--tinte); background:transparent; color:var(--tinte); display:grid; place-items:center; cursor:pointer; transition:background-color .2s, color .2s, opacity .2s}
+  .pfeil:hover{background:var(--tinte); color:var(--kreide)}
+  .pfeil:disabled{opacity:.3; cursor:default; background:transparent; color:var(--tinte)}
+  @media (max-width:899px){ .screens-raster{gap:24px} .screens-text{display:contents} .screens-text > h2,.screens-text > .lead{justify-self:start; margin-top:0} .screens-handy{order:1; margin-top:16px} .seiten-info{order:2; margin-top:0; justify-self:stretch; min-height:110px} .seiten-steuerung{order:3; margin-top:0} }
+  .screens-handy .app{padding:0; overflow:hidden}
+  .seiten{flex:1; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain}
+  .seiten::-webkit-scrollbar{display:none}
+  .seite{flex:none; width:100%; scroll-snap-align:start; scroll-snap-stop:always; padding:10px 16px 24px; display:flex; flex-direction:column}
+  /* zusätzliche App-Bildschirme */
+  /* zusätzliche App-Bildschirme */
+  .chips{display:flex; gap:6px; margin:10px 0 12px}
+  .chips span{font-size:12px; font-weight:600; padding:6px 10px; border-radius:999px; background:var(--parkett)}
+  .chips span.an{background:var(--blau); color:var(--kreide)}
+  .bloecke .gp{font-style:normal; font-size:11px; font-weight:700; color:var(--blau); background:#E6ECFB; padding:3px 8px; border-radius:999px}
+  .bloecke .tv{flex:none; width:30px; height:30px; border-radius:50%; background:var(--orange); color:var(--tinte); display:grid; place-items:center; font:700 11px/1 var(--text)}
+  .bloecke li.mit-tv{justify-content:flex-start; gap:10px}
+
+  /* ---------- 6b · Bewertungen ---------- */
+  .stimmen-kopf{display:grid; gap:24px; align-items:end}
+  @media (min-width:900px){ .stimmen-kopf{grid-template-columns:7fr 5fr; gap:64px} .gesamt{justify-self:end} }
+  .gesamt{display:flex; align-items:center; gap:16px}
+  .gesamt-zahl{font:500 56px/1 var(--head); letter-spacing:-.03em}
+  .gesamt small{display:flex; align-items:center; gap:6px; margin-top:6px; font-size:14px; color:var(--grau)}
+  .g-logo{width:20px; height:20px; border-radius:50%; background:var(--kreide); border:1px solid var(--linie); display:grid; place-items:center; font:700 12px/1 var(--text); color:var(--blau)}
+  .sterne{display:inline-flex; gap:2px; color:var(--orange)}
+  .stimmen-liste{list-style:none; margin:40px 0 0; padding:0; display:grid; gap:16px}
+  @media (min-width:768px){ .stimmen-liste{grid-template-columns:repeat(2,1fr); gap:24px} }
+  @media (min-width:1100px){ .stimmen-liste{grid-template-columns:repeat(3,1fr)} }
+  .stimme{background:var(--kreide); border-radius:20px; box-shadow:var(--schatten); padding:28px; display:flex; flex-direction:column; gap:16px}
+  .stimme-kopf{display:flex; align-items:center; gap:12px}
+  .stimme-kopf b{display:block; font-size:16px}
+  .stimme-kopf small{display:block; font-size:14px; color:var(--grau)}
+  .avatar{width:44px; height:44px; border-radius:50%; background:var(--parkett); display:grid; place-items:center; font:600 17px/1 var(--head); flex:none}
+  .stimme-sterne{display:flex; align-items:center; gap:10px}
+  .stimme-sterne time{font-size:13px; color:var(--grau)}
+  .stimme blockquote{margin:0; font-size:17px; line-height:1.55}
+  .fiktiv-hinweis{margin-top:20px; font-size:13px; color:var(--grau)}
+
+  /* ---------- 7 · Beweise: Zahl zählt hoch ---------- */
+  [data-zaehlen]{font-variant-numeric:tabular-nums}
+
+  /* ---------- 8 · Preise (Version 8) ---------- */
+  .preis-raster{display:grid; gap:20px; margin-top:40px}
+  @media (min-width:900px){ .preis-raster{grid-template-columns:5fr 7fr; gap:24px; align-items:stretch} }
+  .preis{position:relative; background:var(--kreide); border-radius:24px; padding:28px; box-shadow:var(--schatten); display:flex; flex-direction:column; gap:20px; transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s}
+  @media (min-width:768px){ .preis{padding:40px} }
+  @media (hover:hover){ .preis:hover{transform:translateY(-4px); box-shadow:0 24px 48px -16px rgba(20,22,26,.22)} }
+  .preis.auf-blau{background:var(--blau)}
+  .preis-name{font:700 18px/1.2 var(--text)}
+  .preis-zahl{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px}
+  .preis-zahl b{font:500 56px/1 var(--head); letter-spacing:-.03em}
+  .preis-zahl span{font-size:15px; color:var(--grau)}
+  .preis.auf-blau .preis-zahl span{color:rgba(255,255,255,.8)}
+  .preis ul{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+  .preis li{display:flex; gap:12px; align-items:flex-start; line-height:1.4}
+  .preis li .h{flex:none; width:24px; height:24px; border-radius:50%; background:rgba(29,79,209,.1); color:var(--blau); display:grid; place-items:center; margin-top:1px; transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .preis.auf-blau li .h{background:rgba(255,255,255,.18); color:var(--kreide)}
+  .preis:hover li .h{transform:scale(1.15)}
+  .preis li:nth-child(2) .h{transition-delay:.04s} .preis li:nth-child(3) .h{transition-delay:.08s} .preis li:nth-child(4) .h{transition-delay:.12s} .preis li:nth-child(5) .h{transition-delay:.16s}
+  .preis .btn{margin-top:auto; align-self:flex-start}
+  .preis .klein{color:var(--grau); margin-top:-8px}
+  .preis.auf-blau .klein{color:rgba(255,255,255,.8)}
+  .preis-marke{position:absolute; top:24px; right:24px; background:var(--orange); color:var(--tinte); border-radius:999px; padding:6px 12px; font:700 13px/1 var(--text)}
+  @media (min-width:768px){ .preis-marke{top:32px; right:32px} }
+  .preis-verein ul{grid-template-columns:1fr}
+  @media (min-width:1200px){ .preis-verein ul{grid-template-columns:1fr 1fr; gap:14px 24px} }
+  .annahme{font-size:13px; color:var(--grau)}
+  .auf-blau .annahme{color:rgba(255,255,255,.7)}
+
+  /* ---------- 10 · Download-CTA mit QR (Version 8) ---------- */
+  .cta-raster{display:grid; gap:40px; align-items:center}
+  .qr-karte{display:none}
+  @media (min-width:1000px){
+    .cta-raster{grid-template-columns:1fr auto}
+    .qr-karte{display:grid; justify-items:center; gap:12px; background:var(--kreide); color:var(--tinte); border-radius:24px; padding:24px; width:240px; text-align:center; transition:transform .35s cubic-bezier(.2,.8,.2,1); box-shadow:0 24px 48px -16px rgba(0,0,0,.4)}
+    .qr-karte:hover{transform:scale(1.03)}
+  }
+  .qr-karte svg{width:176px; height:176px}
+  .qr-karte p{font:600 15px/1.35 var(--text)}
+  .qr-karte small{font-size:12px; color:var(--grau)}
+  .badge{transition:background-color .2s, border-color .2s, transform .2s}
+  .badge:hover{background:rgba(255,255,255,.12); border-color:var(--kreide); transform:translateY(-2px)}
+
+  /* ---------- Einblenden beim Scrollen (DESIGN.md 5: 300 ms, 16 px, einmal) ---------- */
+  .js .einblenden{opacity:0; transform:translateY(16px); transition:opacity .3s ease-out, transform .3s ease-out; transition-delay:var(--d,0ms)}
+  .js .einblenden.sichtbar{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important; animation:none!important; scroll-behavior:auto!important}
+    .js .einblenden{opacity:1; transform:none}
+    .schwebe-ok{transition:none}
+      .js .bruecke-pfeil path{stroke-dashoffset:0} .js .bruecke p{opacity:1; transform:none}
+    .uebung{transform:translateY(-50%) translateY(var(--y1)) rotate(var(--r1))}
+    .zahl-paar s{text-decoration-color:var(--orange); transform:translate(-70%,-45%) scale(.45); opacity:.55} .zahl-paar b{opacity:1; transform:none}
+  }
+
+  /* ---------- Handy: mehr Luft (Version 13). Länge bleibt etwa gleich, weil Bildband und Problem-Foto kleiner werden ---------- */
+  @media (max-width:767px){
+    :root{--rand:24px; --section:96px}
+    .funk-kopf,.problem-kopf,.preise-kopf,.ablauf-kopf,.stimmen-kopf{gap:16px}
+    .screens-text .lead,.ablauf-kopf .lead{margin-top:0}
+    .screens-text > .lead{margin-top:-8px}
+    .vier,.bento,.karten,.stimmen-liste,.preis-raster{gap:24px}
+    .vier,.bento,.stimmen-liste,.preis-raster,.beweise-raster{margin-top:48px}
+    .kachel,.karte,.stimme{padding:28px}
+    .schritt{padding:40px 0}
+    .faq summary{padding:20px 0}
+    .ph-problem{aspect-ratio:16/10; margin-top:48px}
+    .ph-problem + .vier{margin-top:24px}
+    .bildband{display:none}
+    .funktionen{padding-block:var(--section)}
+  }
+</style>
+<script>if (/[?&]hero=a\b/.test(location.search)) document.documentElement.classList.add("hero-a");</script>
+</head>
+<body>
+
+<a class="sr" href="#inhalt">Zum Inhalt springen</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo7" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#1D4FD1"/><text x="50" y="70" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="66" fill="#fff">7</text><rect x="30" y="80" width="40" height="8" rx="1" fill="#FF5B1F"/></symbol>
+  <symbol id="haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ========== Kopfzeile ========== -->
+<header class="kopf" id="kopf">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Siebenmeter – zur Startseite">
+      <svg class="logo-icon" aria-hidden="true"><use href="#logo7"/></svg>
+      <span class="logo-wort">siebenmeter</span>
+    </a>
+    <nav class="nav" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="#so-gehts">So geht’s</a></li>
+        <li><a href="#vereine">Für Vereine</a></li>
+        <li><a href="#" title="Folgt mit der App">Login</a></li>
+      </ul>
+      <a class="btn btn-zwei" href="#start">Entspannt ins Training</a>
+    </nav>
+    <button class="menue-knopf" id="menueKnopf" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div class="menue" id="menue">
+  <a class="punkt" href="#so-gehts">So geht’s</a>
+  <a class="punkt" href="#vereine">Für Vereine</a>
+  <a class="punkt" href="#" title="Folgt mit der App">Login</a>
+  <a class="btn btn-cta" href="#start">Entspannt ins Training</a>
+</div>
+
+<!-- Vorlage: iPhone-Rahmen (wird per Skript befüllt) -->
+<template id="iphone-vorlage">
+  <div class="iphone">
+    <div class="bildschirm">
+      <span class="insel"></span>
+      <div class="statusleiste" aria-hidden="true">
+        <span>17:02</span>
+        <svg width="62" height="12" viewBox="0 0 62 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.5a9 9 0 0 1 11 0l-1.3 1.5a7 7 0 0 0-8.4 0Zm2.3 2.7a5.5 5.5 0 0 1 6.4 0L37.3 7.8a3.4 3.4 0 0 0-3.6 0ZM35.5 9.2l1.2 1.4-1.2 1.4-1.2-1.4Z"/><rect x="45.5" y=".5" width="14" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="47.5" y="2.5" width="10" height="7" rx="1.5"/><rect x="60.5" y="4" width="1.5" height="4" rx=".7"/></svg>
+      </div>
+      <div class="app"></div>
+      <span class="homebalken"></span>
+    </div>
+  </div>
+</template>
+
+<main id="inhalt">
+
+  <!-- ========== 1 · Hero ========== -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-kachel auf-blau">
+      <div class="hero-bild">
+        <img src="bilder/web/hero-platzhalter-1800.jpg" srcset="bilder/web/hero-platzhalter-900.jpg 900w, bilder/web/hero-platzhalter-1800.jpg 1800w" sizes="100vw" width="1800" height="1200" alt="Sporthalle im Abendlicht (Platzhalterbild)" fetchpriority="high">
+        <span class="ph-tag">Platzhalter · warmes, helles Foto: Trainerin mit Kindern folgt</span>
+      </div>
+      <div class="hero-text">
+        <h1 id="h1">Dein Training steht. Auch wenn drei absagen.</h1>
+        <p class="lead">Für alle, die Handball trainieren, auch ohne Trainerschein: dein Training fertig geplant, jede Übung kindgerecht erklärt.</p>
+        <div class="knoepfe">
+          <a class="btn btn-cta btn-voll" href="#start">Entspannt ins Training</a>
+          <a class="btn btn-zwei btn-voll" href="#vereine">Für den ganzen Verein</a>
+        </div>
+        <p class="hero-klein">Kostenlos. Ohne Zahlungsdaten.</p>
+      </div>
+      <div class="hero-handy">
+        <div data-handy="umplanen"></div>
+        <div class="schwebe schwebe-ok" aria-hidden="true"><span class="kreis"><svg width="20" height="20"><use href="#haken"/></svg></span><span><b>Plan angepasst</b><small>für 11 Kinder</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3 · Problem ========== -->
+  <section class="problem wrap" aria-labelledby="h-problem">
+    <div class="problem-kopf">
+      <h2 id="h-problem">Kommt dir das bekannt vor?</h2>
+      <p class="lead">Vier Dinge, die uns Trainerinnen und Trainer immer wieder erzählen.</p>
+    </div>
+    <figure class="ph-bild ph-problem einblenden" role="img" aria-label="Platzhalter für ein Foto: Trainerin um 16:40 in der Halle, schaut ratlos aufs Handy"><svg class="ph-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><span class="ph-tag">Platzhalter · Trainerin um 16:40 in der Halle, schaut ratlos aufs Handy</span></figure>
+    <ul class="vier">
+        <li class="einblenden" style="--d:0ms">
+          <div class="mini mini-chat" aria-hidden="true"><span class="blase"><b>Linas Mama</b>Lina kommt heute nicht 🤒</span><span class="blase"><b>Familie K.</b>Unsere zwei sind krank, sorry!</span></div>
+          <h3>Kurzfristige Absagen</h3>
+          <p>Drei sagen kurz vorher ab, und der Plan passt nicht mehr.</p>
+        </li>
+        <li class="einblenden" style="--d:80ms">
+          <div class="mini mini-suche" aria-hidden="true"><span class="feld"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>handball übungen kinder 8 jahre</span><span class="zeile"></span><span class="zeile kurz"></span></div>
+          <h3>Planen kostet Abende</h3>
+          <p>Übungen suchen, Videos schauen, Zettel schreiben – neben Job und Familie.</p>
+        </li>
+        <li class="einblenden" style="--d:160ms">
+          <div class="mini mini-frage" aria-hidden="true"><span class="kind"><span class="kopf-kreis">8</span><span class="blase">Und wohin soll ich jetzt laufen?</span></span></div>
+          <h3>Kindgerecht erklären</h3>
+          <p>Ich kann Handball. Aber wie erkläre ich das Achtjährigen?</p>
+        </li>
+        <li class="einblenden" style="--d:240ms">
+          <div class="mini mini-wieder" aria-hidden="true"><ol><li>Zielwurf <span>vor 2 Wochen</span></li><li>Zielwurf <span>letzte Woche</span></li><li class="heute">Zielwurf <span>heute</span></li></ol></div>
+          <h3>Immer dasselbe</h3>
+          <p>Immer dieselben drei Übungen. Die Kinder merken das längst.</p>
+        </li>
+    </ul>
+    <div class="bruecke" data-bruecke>
+      <svg class="bruecke-pfeil" viewBox="0 0 90 110" fill="none" aria-hidden="true"><path d="M70 6C24 16 12 58 40 98" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M24 88l16 12 8-18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>Genau dafür gibt es Siebenmeter.</p>
+    </div>
+  </section>
+
+  <!-- ========== 4 · Funktionen: Bento (Version 8) ========== -->
+  <section class="funktionen wrap" aria-labelledby="h-funktionen">
+    <div class="funk-kopf einblenden">
+      <h2 id="h-funktionen">Was Siebenmeter für dich erledigt.</h2>
+      <p class="lead">Damit du dich in der Halle um die Kinder kümmerst, nicht um den Plan.</p>
+    </div>
+    <ul class="bento" data-bento>
+      <li class="kachel k-umplanen einblenden" style="--d:0ms">
+        <div class="k-bild" aria-hidden="true"><div class="zahl-wechsel"><span class="zahl-paar"><s>14</s><b>11</b></span><small>Kinder heute</small></div></div>
+        <h3>Umplanen in Sekunden</h3>
+        <p>Drei sagen ab? Neue Zahl rein, der Plan passt wieder.</p>
+      </li>
+      <li class="kachel k-daten einblenden" style="--d:60ms">
+        <div class="k-bild" aria-hidden="true"><div class="daten-zeile"><span class="daten-pille"><span class="icon-kreis"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path class="buegel" d="M12 9v4l2.5 2M10 2h4"/></svg></span>Plan fertig</span><span class="geraete eingaben">E-Jugend · 14 Kinder · 90 Min. · Passen</span></div></div>
+        <h3>In einer Minute geplant</h3>
+        <p>Alter, Anzahl, Dauer und Schwerpunkt eingeben. Siebenmeter stellt dein Training zusammen.</p>
+      </li>
+      <li class="kachel k-erklaert einblenden" style="--d:120ms">
+        <div class="k-bild" aria-hidden="true"><ul class="bausteine"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c-2.5 3-2.5 15 0 18M12 3c2.5 3 2.5 15 0 18M3.5 9h17M3.5 15h17"/></svg>Was soll passieren?</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/></svg>Worauf du achtest</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>So sagst du es den Kindern</li></ul></div>
+        <h3>Jede Übung erklärt</h3>
+        <p>In einfachen Worten, auch ohne Trainerschein. So verstehen es auch Achtjährige.</p>
+      </li>
+      <li class="kachel k-gross einblenden" style="--d:180ms">
+        <div class="k-bild" aria-hidden="true"><div class="stapel"><div class="uebung"><span class="min">10′</span><span><b>Feuer, Wasser, Sturm</b><small>Aufwärmen, keiner wartet</small></span><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>geprüft</span></div><div class="uebung"><span class="min">15′</span><span><b>Prellen im Viereck</b><small>4 Gruppen à 3–4 Kinder</small></span><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>geprüft</span></div><div class="uebung"><span class="min">25′</span><span><b>Zielwurf auf zwei Tore</b><small>Viele Würfe, kurz warten</small></span><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>geprüft</span></div></div></div>
+        <h3>Jedes Training anders</h3>
+        <p>Immer neue Übungen statt derselben drei. Trainer mit Lizenz prüfen jede Übung, die KI stellt nur zusammen und erfindet nichts dazu.</p>
+      </li>
+      <li class="kachel k-alter einblenden" style="--d:240ms">
+        <div class="k-bild" aria-hidden="true"><div class="alter"><i></i><span>Minis</span><span>E-Jugend</span><span>D-Jugend</span></div></div>
+        <h3>Passt zum Alter</h3>
+        <p>Feste Regeln fürs Alter: viel Ballkontakt, kurze Wartezeiten, spielen statt üben.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ========== 5+6 · So geht's: drei Schritte bis zum ersten Training, Screens als Sticky-Scroll ========== -->
+  <!-- ========== Bildband: Emotion zwischen Funktionen und Ablauf ========== -->
+  <section class="bildband wrap" aria-label="Stimmung in der Halle">
+    <figure class="ph-bild ph-band einblenden" role="img" aria-label="Platzhalter für ein Foto: Kinder klatschen sich nach dem Spiel ab, Trainerin lacht im Hintergrund"><svg class="ph-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><span class="ph-tag">Platzhalter · Kinder klatschen sich nach dem Spiel ab, Trainerin lacht im Hintergrund</span></figure>
+  </section>
+
+  <section class="ablauf wrap" id="so-gehts" aria-labelledby="h-ablauf">
+    <div class="ablauf-kopf einblenden">
+      <h2 id="h-ablauf">Mit Siebenmeter stehst du nicht allein in der Halle.</h2>
+      <p class="lead">In drei Schritten zu deinem ersten Training.</p>
+    </div>
+    <div class="ablauf-raster">
+      <ol class="ablauf-schritte">
+        <li class="schritt aktiv" data-schritt="0">
+          <span class="nr" aria-hidden="true">1</span>
+          <h3>App laden oder im Browser starten</h3>
+          <p>Kostenlos und ohne Zahlungsdaten. Für iPhone, Android oder direkt am Laptop.</p>
+        </li>
+        <li class="schritt" data-schritt="1">
+          <span class="nr" aria-hidden="true">2</span>
+          <h3>Dein Team eingeben</h3>
+          <p>Alter, Anzahl der Kinder, Dauer und Schwerpunkt. Ohne Anmeldung. Siebenmeter stellt dein Training aus geprüften Übungen zusammen.</p>
+        </li>
+        <li class="schritt" data-schritt="2">
+          <span class="nr" aria-hidden="true">3</span>
+          <h3>Ab in die Halle</h3>
+          <p>Plan auf dem Handy öffnen, jede Übung ist erklärt. Sagt jemand ab, passt du den Plan mit einem Klick an.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="unter-demo">
+      <a class="btn btn-zwei btn-voll" href="#start">Entspannt ins Training</a>
+    </div>
+  </section>
+
+  <!-- ========== 6 · Screens: ein Handy, durch die App wischen (Homepage-Fahrplan Variante D) ========== -->
+  <section class="screens wrap" id="screens" aria-labelledby="h-screens">
+    <div class="screens-raster">
+      <div class="screens-text">
+        <h2 id="h-screens">So sieht Siebenmeter aus.</h2>
+        <p class="lead">Wisch dich durch die App.</p>
+        <div class="seiten-info" aria-live="polite">
+          <div class="seite-text an" data-seite-text="0"><h3>Dein Plan</h3><p>Alter, Anzahl, Dauer und Schwerpunkt rein, das Training steht.</p></div>
+          <div class="seite-text" data-seite-text="1" hidden><h3>Umplanen</h3><p>Drei sagen ab? Ein Tipp, und der Plan passt wieder. Probier es aus.</p></div>
+          <div class="seite-text" data-seite-text="2" hidden><h3>Jede Übung erklärt</h3><p>Was passieren soll, worauf du achtest und wie du es den Kindern sagst.</p></div>
+          <div class="seite-text" data-seite-text="3" hidden><h3>Passend zum Alter</h3><p>Von den Minis bis zur D-Jugend, jede Übung geprüft.</p></div>
+          <div class="seite-text" data-seite-text="4" hidden><h3>Aus deinem Verein</h3><p>Übungen eurer Trainerinnen und Trainer, mit Namen.</p></div>
+        </div>
+        <div class="seiten-steuerung">
+          <button type="button" class="pfeil" data-seite="-1" aria-label="Vorherige Seite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span class="seiten-punkte" aria-hidden="true"><span class="an"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></span>
+          <button type="button" class="pfeil" data-seite="1" aria-label="Nächste Seite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="screens-handy einblenden" data-galerie-handy data-keys="plan,umplanen,uebung,alter,verein"></div>
+    </div>
+  </section>
+
+  <!-- ========== 7 · Beweise ========== -->
+  <section class="wrap" aria-labelledby="h-beweise">
+    <div class="beweise-kopf einblenden">
+      <h2 id="h-beweise">Gebaut für die Halle, nicht fürs Lehrbuch.</h2>
+      <p class="lead">Jede Übung im Grundgerüst ist von Trainern mit Lizenz geprüft und folgt den Grundsätzen des Kinderhandballs: viel Ballkontakt, kurze Wartezeiten, spielen statt üben. Übungen aus deinem Verein erkennst du am Namen der Trainerin oder des Trainers. Die KI erfindet keine Übungen.</p>
+    </div>
+    <div class="beweise-raster">
+      <div class="foto einblenden"><img src="bilder/web/trainer-1200.webp" srcset="bilder/web/trainer-700.webp 700w, bilder/web/trainer-1200.webp 1200w" sizes="(min-width: 900px) 33vw, 100vw" width="1200" height="1800" alt="Trainer zeichnet in der Halle eine Übung auf ein Taktikboard, Spieler stehen um ihn herum" loading="lazy"></div>
+      <div class="karten">
+        <div class="karte karte-breit einblenden" style="--d:0ms">
+          <div class="karte-oben"><span>Unser Fachbeirat</span><span class="icon-kreis"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span></div>
+          <p class="aussage" style="margin-top:24px">Trainer mit Lizenz prüfen jede Übung.</p>
+          <ul class="fachbeirat">
+            <li><span class="kuerzel" aria-hidden="true">MW</span><span><b>Markus Weber</b><small>C-Lizenz · Kinderhandball</small></span></li>
+            <li><span class="kuerzel" aria-hidden="true">AL</span><span><b>Anna Lindner</b><small>B-Lizenz · E- und D-Jugend</small></span></li>
+          </ul>
+          <span class="quelle">Fiktive Personen im Übungsprojekt</span>
+        </div>
+        <div class="karte einblenden" style="--d:60ms">
+          <div class="karte-oben"><span>Kinderhandball</span><span class="icon-kreis"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c-2.5 3-2.5 15 0 18M3.5 9h17M3.5 15h17"/></svg></span></div>
+          <p class="aussage">Jede Übung folgt drei Grundsätzen.</p>
+          <ul class="grundsaetze"><li>Viel Ballkontakt</li><li>Kurze Wartezeiten</li><li>Spielen statt üben</li></ul>
+        </div>
+        <div class="karte einblenden" style="--d:120ms">
+          <div class="karte-oben"><span>Du bist nicht allein</span><span class="icon-kreis"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span></div>
+          <span class="gross">über <span data-zaehlen="20">20</span> %</span>
+          <p>Mehr als jeder fünfte Trainer im Vereinssport hat keine Ausbildung.</p>
+          <span class="quelle">Sportentwicklungsbericht 2023–25</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6b · Bewertungen (fiktiv, Prototyp) ========== -->
+  <section class="stimmen wrap" aria-labelledby="h-stimmen">
+    <div class="stimmen-kopf">
+      <h2 id="h-stimmen">Das sagen Trainerinnen und Trainer.</h2>
+      <div class="gesamt">
+        <span class="gesamt-zahl">4,8</span>
+        <span><span class="sterne" role="img" aria-label="4,8 von 5 Sternen"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><small><span class="g-logo" aria-hidden="true">G</span>Google-Bewertungen · 126 Stimmen</small></span>
+      </div>
+    </div>
+    <ul class="stimmen-liste">
+      <li class="stimme einblenden" style="--d:0ms">
+        <div class="stimme-kopf"><span class="avatar" aria-hidden="true" title="Platzhalter · Porträtfoto Sandra">S</span><span><b>Sandra M.</b><small>Trainerin E-Jugend, seit diesem Jahr</small></span></div>
+        <p class="stimme-sterne"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><time>vor 2 Wochen</time></p>
+        <blockquote><p>Ich bin über meinen Sohn zur Trainerin geworden und hatte keine Ahnung, wie man ein Training aufbaut. Jetzt bereite ich mich in zehn Minuten vor, nicht mehr den ganzen Sonntagabend.</p></blockquote>
+      </li>
+      <li class="stimme einblenden" style="--d:80ms">
+        <div class="stimme-kopf"><span class="avatar" aria-hidden="true" title="Platzhalter · Porträtfoto Luca">L</span><span><b>Luca B.</b><small>Co-Trainer D-Jugend, 17</small></span></div>
+        <p class="stimme-sterne"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><time>vor 1 Monat</time></p>
+        <blockquote><p>Wenn der Haupttrainer krank ist, mach ich das Training. Früher hab ich improvisiert. Jetzt hab ich einen Plan, und die Kinder merken keinen Unterschied.</p></blockquote>
+      </li>
+      <li class="stimme einblenden" style="--d:160ms">
+        <div class="stimme-kopf"><span class="avatar" aria-hidden="true" title="Platzhalter · Porträtfoto Thomas">T</span><span><b>Thomas K.</b><small>Jugendleiter im Verein</small></span></div>
+        <p class="stimme-sterne"><span class="sterne" role="img" aria-label="5 von 5 Sternen"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><time>vor 3 Wochen</time></p>
+        <blockquote><p>Drei Absagen um halb fünf waren bei uns Alltag. Mit dem Umplanen-Knopf ist das kein Drama mehr. Unsere neuen Trainer fühlen sich nicht mehr allein gelassen.</p></blockquote>
+      </li>
+    </ul>
+    <p class="fiktiv-hinweis">Beispielbewertungen: Siebenmeter ist ein Prototyp, Namen und Zahlen sind erfunden.</p>
+  </section>
+
+  <!-- ========== 8 · Preise (Version 8) ========== -->
+  <section class="preise wrap" id="vereine" aria-labelledby="h-preise">
+    <div class="preise-kopf einblenden">
+      <h2 id="h-preise">Für Trainer kostenlos. Für Vereine fair.</h2>
+      <p class="lead">Du planst gratis. Wenn dein Verein mitmacht, plant ihr gemeinsam und gebt euer Wissen weiter.</p>
+    </div>
+    <div class="preis-raster">
+      <article class="preis einblenden" style="--d:0ms" aria-labelledby="p-trainer">
+        <h3 class="preis-name" id="p-trainer">Für Trainer</h3>
+        <p class="preis-zahl"><b>0 €</b><span>kostenlos</span></p>
+        <ul>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Plan in einer Minute</li>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Umplanen mit einem Klick</li>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Jede Übung erklärt</li>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>App und Browser, ein Konto</li>
+        </ul>
+        <a class="btn btn-cta" href="#start">Entspannt ins Training</a>
+        <p class="klein">Keine Zahlungsdaten. Kein Passwort.</p>
+      </article>
+      <article class="preis preis-verein auf-blau einblenden" style="--d:80ms" aria-labelledby="p-verein">
+        <span class="preis-marke">Für alle Teams</span>
+        <h3 class="preis-name" id="p-verein">Vereinslizenz</h3>
+        <p class="preis-zahl"><b>10–20 €</b><span>pro Monat für den ganzen Verein</span></p>
+        <ul>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Alle Teams und Trainer des Vereins</li>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Gemeinsam planen, Wissen weitergeben</li>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Wissen bleibt im Verein: Übungen eurer Trainer mit Namen</li>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Sehen, wie viele Trainer dabei sind</li>
+          <li><span class="h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span>Monatlich kündbar, der Förderverein kann zahlen</li>
+        </ul>
+        <a class="btn btn-zwei" href="#" title="Seite folgt">Vereinslizenz anfragen</a>
+        <p class="klein">Unverbindlich. Wir melden uns in zwei Werktagen. <span class="annahme">(Preis ist eine Annahme, wird in Woche 3 festgelegt)</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== 9 · FAQ ========== -->
+  <section class="faq wrap einblenden" aria-labelledby="h-faq">
+    <div class="faq-raster">
+      <div>
+        <h2 id="h-faq">Kurz geklärt.</h2>
+        <a class="alle" href="#" title="Seite folgt">Alle Fragen und Antworten</a>
+      </div>
+      <div>
+        <details open>
+          <summary>Ich habe keinen Trainerschein. Passt das trotzdem?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Genau dafür ist Siebenmeter gebaut. Jede Übung ist erklärt: was passieren soll, worauf du achtest und wie du es den Kindern sagst.</p>
+        </details>
+        <details>
+          <summary>Erfindet die KI nicht irgendwas?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Nein. Siebenmeter stellt nur geprüfte Übungen zusammen und hält feste Regeln fürs Alter ein. Neue Übungen erfindet die KI nicht.</p>
+        </details>
+        <details>
+          <summary>Was passiert mit den Daten der Kinder?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Siebenmeter braucht nur die Anzahl der Kinder, keine Namen. Deine Daten liegen auf Servern in der EU. <span class="annahme">(Annahme, bei Umsetzung prüfen)</span></p>
+        </details>
+        <details>
+          <summary>Für welches Alter passt Siebenmeter?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Von den Minis bis zur D-Jugend, also für Kinder bis etwa 12 Jahre. Jede Übung ist einer Altersstufe zugeordnet: Die Kleinen spielen kurze Spielformen, die Älteren üben mehr Technik und Zusammenspiel.</p>
+        </details>
+        <details>
+          <summary>Funktioniert das am Handy?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Ja, als App für iPhone und Android und im Browser am Laptop. Ein Konto für beides.</p>
+        </details>
+        <details>
+          <summary>Kann ich jederzeit aufhören?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Ja. Als Trainer gibt es nichts zu kündigen, dein Konto ist kostenlos. Die Vereinslizenz ist monatlich kündbar. <span class="annahme">(Annahme, wird in Woche 3 festgelegt)</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 10 · Download-CTA ========== -->
+  <section id="start" aria-labelledby="h-cta">
+    <div class="cta-kachel">
+      <div class="cta-bild">
+        <img src="bilder/web/cta-platzhalter-1800.jpg" srcset="bilder/web/cta-platzhalter-900.jpg 900w, bilder/web/cta-platzhalter-1800.jpg 1800w" sizes="100vw" width="1800" height="1200" alt="Hallenboden im Abendlicht mit oranger Spielfeldlinie (Platzhalterbild)" loading="lazy">
+        <span class="ph-tag">Platzhalter · Foto junger Trainer mit den Minis folgt</span>
+      </div>
+      <div class="wrap cta-inhalt auf-blau" style="background:none"><div class="cta-raster"><div>
+        <h2 id="h-cta">Bereit für Dienstag, 17 Uhr?</h2>
+        <p class="lead">Dein nächstes Training ist fertig, bevor dein Tee kalt ist.</p>
+        <div class="knoepfe">
+          <a class="btn btn-cta btn-voll" href="#start" title="Folgt mit der App">Entspannt ins Training</a>
+          <a class="btn btn-zwei btn-voll" href="#vereine">Vereinslizenz anfragen</a>
+        </div>
+        <p class="klein">Keine Zahlungsdaten. Kein Passwort. Dein erster Plan in einer Minute.</p>
+        <div class="badges">
+          <a class="badge" href="#" title="Folgt mit der App"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Laden im<b>App Store</b></span></a>
+          <a class="badge" href="#" title="Folgt mit der App"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9V3Z"/></svg><span>Jetzt bei<b>Google Play</b></span></a>
+        </div>
+        </div>
+        <div class="qr-karte"><svg viewBox="-1 -1 23 23" aria-hidden="true"><path fill="#14161A" d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 0h1v1h-1zM1 6h1v1h-1zM2 0h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1zM3 0h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 6h1v1h-1zM4 0h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 6h1v1h-1zM5 0h1v1h-1zM5 6h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM14 0h1v1h-1zM14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM15 0h1v1h-1zM15 6h1v1h-1zM16 0h1v1h-1zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 6h1v1h-1zM17 0h1v1h-1zM17 2h1v1h-1zM17 3h1v1h-1zM17 4h1v1h-1zM17 6h1v1h-1zM18 0h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 6h1v1h-1zM19 0h1v1h-1zM19 6h1v1h-1zM20 0h1v1h-1zM20 1h1v1h-1zM20 2h1v1h-1zM20 3h1v1h-1zM20 4h1v1h-1zM20 5h1v1h-1zM20 6h1v1h-1zM0 14h1v1h-1zM0 15h1v1h-1zM0 16h1v1h-1zM0 17h1v1h-1zM0 18h1v1h-1zM0 19h1v1h-1zM0 20h1v1h-1zM1 14h1v1h-1zM1 20h1v1h-1zM2 14h1v1h-1zM2 16h1v1h-1zM2 17h1v1h-1zM2 18h1v1h-1zM2 20h1v1h-1zM3 14h1v1h-1zM3 16h1v1h-1zM3 17h1v1h-1zM3 18h1v1h-1zM3 20h1v1h-1zM4 14h1v1h-1zM4 16h1v1h-1zM4 17h1v1h-1zM4 18h1v1h-1zM4 20h1v1h-1zM5 14h1v1h-1zM5 20h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM6 17h1v1h-1zM6 18h1v1h-1zM6 19h1v1h-1zM6 20h1v1h-1zM0 8h1v1h-1zM0 9h1v1h-1zM0 11h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 12h1v1h-1zM3 8h1v1h-1zM3 12h1v1h-1zM4 9h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 11h1v1h-1zM6 9h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1zM7 8h1v1h-1zM7 10h1v1h-1zM7 11h1v1h-1zM8 1h1v1h-1zM8 4h1v1h-1zM8 9h1v1h-1zM8 11h1v1h-1zM8 12h1v1h-1zM8 14h1v1h-1zM8 16h1v1h-1zM9 0h1v1h-1zM9 9h1v1h-1zM9 14h1v1h-1zM9 15h1v1h-1zM9 17h1v1h-1zM9 19h1v1h-1zM9 20h1v1h-1zM10 0h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 12h1v1h-1zM10 13h1v1h-1zM10 14h1v1h-1zM10 17h1v1h-1zM10 18h1v1h-1zM10 19h1v1h-1zM10 20h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 12h1v1h-1zM11 17h1v1h-1zM11 18h1v1h-1zM11 19h1v1h-1zM12 0h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM12 13h1v1h-1zM12 14h1v1h-1zM12 15h1v1h-1zM12 16h1v1h-1zM12 17h1v1h-1zM13 9h1v1h-1zM13 10h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM13 14h1v1h-1zM13 15h1v1h-1zM13 18h1v1h-1zM13 20h1v1h-1zM14 12h1v1h-1zM14 13h1v1h-1zM14 14h1v1h-1zM14 18h1v1h-1zM14 19h1v1h-1zM15 13h1v1h-1zM15 15h1v1h-1zM15 16h1v1h-1zM15 17h1v1h-1zM15 18h1v1h-1zM15 19h1v1h-1zM16 9h1v1h-1zM16 13h1v1h-1zM16 14h1v1h-1zM16 15h1v1h-1zM16 16h1v1h-1zM16 17h1v1h-1zM17 11h1v1h-1zM17 17h1v1h-1zM17 19h1v1h-1zM18 9h1v1h-1zM18 10h1v1h-1zM18 13h1v1h-1zM18 14h1v1h-1zM18 15h1v1h-1zM18 18h1v1h-1zM19 9h1v1h-1zM19 11h1v1h-1zM19 12h1v1h-1zM19 17h1v1h-1zM19 20h1v1h-1zM20 8h1v1h-1zM20 9h1v1h-1zM20 10h1v1h-1zM20 12h1v1h-1zM20 13h1v1h-1zM20 14h1v1h-1zM20 16h1v1h-1zM20 20h1v1h-1z"/></svg><p>Mit dem Handy scannen und die App laden</p><small>Platzhalter, echter Code folgt</small></div>
+      </div></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== Footer ========== -->
+<footer class="fuss auf-tinte">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div>
+        <a class="logo" href="#" aria-label="Siebenmeter – zur Startseite">
+          <svg class="logo-icon" aria-hidden="true"><use href="#logo7"/></svg>
+          <span class="logo-wort">siebenmeter</span>
+        </a>
+        <p class="kernsatz">Mit Siebenmeter steht kein Jugendtrainer allein in der Halle.</p>
+        <ul class="sozial">
+          <li><a href="#" aria-label="Siebenmeter auf Instagram (Platzhalter)" title="Seite folgt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a></li>
+          <li><a href="#" aria-label="Siebenmeter auf Facebook (Platzhalter)" title="Seite folgt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15Z"/></svg></a></li>
+          <li><a href="#" aria-label="Siebenmeter auf YouTube (Platzhalter)" title="Seite folgt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 4.5 2.5-4.5 2.5Z" fill="currentColor"/></svg></a></li>
+        </ul>
+      </div>
+      <div><h3>Für Vereine</h3><ul><li><a href="#" title="Seite folgt">Angebot für Vereine</a></li><li><a href="#" title="Seite folgt">Vereinslizenz anfragen</a></li></ul></div>
+      <div><h3>Hilfe</h3><ul><li><a href="#" title="Seite folgt">Häufige Fragen</a></li><li><a href="#" title="Seite folgt">Über uns</a></li><li><a href="mailto:hallo@siebenmeter.de">hallo@siebenmeter.de</a></li></ul></div>
+      <div><h3>Rechtliches</h3><ul><li><a href="#" title="Seite folgt">Impressum</a></li><li><a href="#" title="Seite folgt">Datenschutz</a></li><li><a href="#" title="Seite folgt">Nutzungsbedingungen</a></li></ul></div>
+    </div>
+    <div class="hinweis">
+      <span>Fiktives Projekt im Rahmen des AI-powered Marketing Bootcamps</span>
+      <button class="link" type="button">Cookie-Einstellungen</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add("js");
+  const RUHIG = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Platzhalter-Übungen – fachlich noch zu prüfen (offener Punkt BRIEF.md). Keine Kindernamen, nur die Anzahl.
+  const PLAN = [
+    {name:"Feuer, Wasser, Sturm", info:"Aufwärmen, keiner wartet", min:10},
+    {name:"Prellen im Viereck", info:"4 Gruppen à 3–4 Kinder", min:15, neu:"Prellen im Viereck", neuInfo:"3 Gruppen, keine zu klein"},
+    {name:"Parteiball 7 gegen 7", info:"Zwei Teams, kurze Pässe", min:20, neu:"5 gegen 5 + Joker", neuInfo:"Alle elf Kinder spielen mit"},
+    {name:"Zielwurf auf zwei Tore", info:"Viele Würfe, kurz warten", min:25},
+    {name:"Siebenmeter-König", info:"Abschluss, alle werfen 2×", min:20}
+  ];
+  const zeile = (name, info) => `<span><b class="ue-name">${name}</b><span class="ue-info">${info}</span></span>`;
+  const planListe = () => PLAN.map(b => `<li>${zeile(b.name, b.info)}<em>${b.min} Min.</em></li>`).join("");
+  const haken = '<svg width="18" height="18" aria-hidden="true"><use href="#haken"/></svg>';
+
+  const SCREENS = {
+    plan: `
+      <p class="app-unter">Neues Training</p>
+      <p class="app-titel">Dienstag, 17:00</p>
+      <div class="felder"><div><span>Alter</span><b>E-Jugend</b></div><div><span>Kinder</span><b>14</b></div><div><span>Dauer</span><b>90 Min.</b></div></div>
+      <p class="app-unter" style="margin-bottom:8px">Dein Plan · 5 Übungen</p>
+      <ul class="bloecke">${planListe()}</ul>`,
+    umplanen: `
+      <div class="demo" data-demo style="display:flex;flex-direction:column;flex:1">
+        <p class="app-unter">Dienstag, 17:00 · E-Jugend · 90 Min.</p>
+        <div class="zahl-zeile" aria-live="polite"><span class="zahl" data-zahl>14 Kinder</span></div>
+        <p class="absagen"><span class="absage-text">3 Kinder haben abgesagt.</span><span class="marker" aria-hidden="true">umgeplant ✓</span></p>
+        <ul class="bloecke" data-bloecke>${planListe()}</ul>
+        <div class="karte-fuss">
+          <p class="meldung">${haken}Umgeplant für 11 Kinder</p>
+          <button class="btn btn-app" data-umplanen>3 sagen ab – umplanen</button>
+        </div>
+      </div>`,
+    uebung: `
+      <p class="app-unter">Übung 3 von 5</p>
+      <div class="uebung-kopf"><b>5 gegen 5 + Joker</b><span>20 Min. · E-Jugend · 1 Ball, Leibchen</span></div>
+      <div class="erklaerung">
+        <div><h4>Was soll passieren?</h4>Zwei Teams spielen sich den Ball zu. Der Joker spielt immer mit dem Team, das den Ball hat.</div>
+        <div><h4>Worauf achtest du?</h4>Alle bewegen sich, niemand steht lange ohne Ball.</div>
+        <div><h4>Was oft schiefgeht</h4>Alle laufen zum Ball. Feld mit Hütchen kleiner machen.</div>
+        <div class="sag"><h4>So sagst du es den Kindern</h4>„Wer keinen Ball hat, läuft sich frei!“</div>
+      </div>`
+  };
+
+  function handy(inhalt){
+    const el = document.getElementById("iphone-vorlage").content.firstElementChild.cloneNode(true);
+    el.querySelector(".app").innerHTML = inhalt;
+    return el;
+  }
+
+  // Hero: Handy mit Umplanen-Demo
+  document.querySelector('[data-handy="umplanen"]').appendChild(handy(SCREENS.umplanen));
+
+  // So geht's: ein Handy mit drei Zuständen (Computer: Scrollen, Handy: Tabs)
+
+
+  // Screens-Galerie: zwei zusätzliche Bildschirme + Pfeile
+  SCREENS.alter = `
+      <p class="app-unter">Übungen</p>
+      <p class="app-titel">Passend zum Alter</p>
+      <div class="chips"><span>Minis</span><span class="an">E-Jugend</span><span>D-Jugend</span></div>
+      <ul class="bloecke">${[["Schwänzchenfangen","Aufwärmen · 10 Min."],["Prellen im Viereck","Ballgefühl · 15 Min."],["Brückenwächter","Laufen, Ausweichen · 15 Min."],["Zielwurf auf zwei Tore","Werfen · 20 Min."]].map(([n,i])=>`<li>${zeile(n,i)}<em class="gp">geprüft</em></li>`).join("")}</ul>`;
+  SCREENS.verein = `
+      <p class="app-unter">TV Musterstadt</p>
+      <p class="app-titel">Aus deinem Verein</p>
+      <ul class="bloecke" style="margin-top:12px">${[["MR","Kreisläufer-Kette","von Martina R."],["JS","Torwart-Duell","von Jonas S."],["MR","Passen im Dreieck","von Martina R."],["AK","Siebenmeter-König","von Ali K."]].map(([k,n,v])=>`<li class="mit-tv"><span class="tv" aria-hidden="true">${k}</span>${zeile(n,v)}</li>`).join("")}</ul>`;
+  const galHandy = document.querySelector("[data-galerie-handy]");
+  if (galHandy){
+    const keys = galHandy.dataset.keys.split(",");
+    galHandy.appendChild(handy('<div class="seiten" tabindex="0" aria-label="Seiten der App, zum Wechseln wischen">' + keys.map(k => `<div class="seite">${SCREENS[k]}</div>`).join("") + "</div>"));
+    const seiten = galHandy.querySelector(".seiten");
+    const texte = document.querySelectorAll("[data-seite-text]"), punkte = document.querySelectorAll(".seiten-punkte span");
+    const [zur, vor] = document.querySelectorAll("[data-seite]");
+    let akt = 0;
+    const zeige = n => {
+      if (n === akt) return; akt = n;
+      texte.forEach((t,i) => { t.hidden = i !== n; t.classList.toggle("an", i === n); });
+      punkte.forEach((p,i) => p.classList.toggle("an", i === n));
+      zur.disabled = n === 0; vor.disabled = n === keys.length - 1;
+    };
+    zur.disabled = true;
+    document.querySelectorAll("[data-zur-seite]").forEach(a => a.addEventListener("click", () =>
+      seiten.scrollTo({left: +a.dataset.zurSeite * seiten.clientWidth, behavior:"auto"})));
+    seiten.addEventListener("scroll", () => zeige(Math.round(seiten.scrollLeft / seiten.clientWidth)), {passive:true});
+    document.querySelectorAll("[data-seite]").forEach(b => b.addEventListener("click", () =>
+      seiten.scrollTo({left: (akt + +b.dataset.seite) * seiten.clientWidth, behavior: RUHIG ? "auto" : "smooth"})));
+  }
+
+  // ----- Demo: 3 sagen ab → umplanen, danach „Nochmal ansehen“ -----
+  function demoStart(demo){
+    demo.querySelector("[data-zahl]").textContent = "14 Kinder";
+    demo.querySelector("[data-bloecke]").innerHTML = planListe();
+    demo.classList.remove("fertig");
+    const k = demo.querySelector("[data-umplanen]");
+    k.textContent = "3 sagen ab – umplanen"; k.disabled = false; k.classList.remove("nochmal");
+    demo.dataset.stand = "start";
+    demo.dispatchEvent(new CustomEvent("zurueck", {bubbles:true}));
+  }
+  function demoAbspielen(demo){
+    const k = demo.querySelector("[data-umplanen]");
+    const liste = demo.querySelector("[data-bloecke]");
+    k.disabled = true; demo.dataset.stand = "laeuft";
+    demo.querySelector("[data-zahl]").innerHTML = "<s>14</s>11 Kinder";
+    const items = [...liste.children];
+    PLAN.forEach((b,i) => { if (b.neu) items[i].classList.add("weg"); });
+    setTimeout(() => {
+      PLAN.forEach((b,i) => {
+        if (!b.neu) return;
+        items[i].classList.remove("weg"); items[i].classList.add("neu");
+        items[i].innerHTML = `${zeile(b.neu, b.neuInfo + '<span class="sr"> (angepasst)</span>')}<em>${b.min} Min.</em>`;
+      });
+      demo.classList.add("fertig");
+      k.textContent = "Nochmal ansehen"; k.disabled = false; k.classList.add("nochmal");
+      demo.dataset.stand = "fertig";
+      demo.dispatchEvent(new CustomEvent("umgeplant", {bubbles:true}));
+    }, RUHIG ? 0 : 500);
+  }
+  document.querySelectorAll("[data-demo]").forEach(demo => {
+    demo.dataset.stand = "start";
+    demo.querySelector("[data-umplanen]").addEventListener("click", () => {
+      if (demo.dataset.stand === "fertig"){ demoStart(demo); setTimeout(() => demoAbspielen(demo), RUHIG ? 0 : 450); }
+      else if (demo.dataset.stand === "start") demoAbspielen(demo);
+    });
+  });
+
+  // ----- Hero: Kärtchen „Plan angepasst“ + Demo spielt sich einmal selbst vor -----
+  const heroHandy = document.querySelector(".hero-handy");
+  const okKarte = heroHandy.querySelector(".schwebe-ok");
+  heroHandy.addEventListener("umgeplant", () => okKarte.classList.add("an"));
+  heroHandy.addEventListener("zurueck", () => okKarte.classList.remove("an"));
+  setTimeout(() => {
+    const d = heroHandy.querySelector("[data-demo]");
+    if (d.dataset.stand === "start" && scrollY < innerHeight * .6) demoAbspielen(d);
+  }, RUHIG ? 800 : 2800);
+
+  // ----- Startmoment: Headline Wort für Wort -----
+  const h1 = document.querySelector(".hero h1");
+  h1.setAttribute("aria-label", h1.textContent);
+  const woerter = h1.textContent.split(" ");
+  // Nach einem Satzende (außer dem letzten Wort) neue Zeile: „Dein Training steht.“ / „Auch wenn drei absagen.“
+  h1.innerHTML = woerter.map((w,i) => `<span class="wort" aria-hidden="true" style="--i:${i}">${w}</span>` + (/[.!?]$/.test(w) && i < woerter.length - 1 ? "<br>" : "")).join(" ");
+
+  // ----- Beim Scrollen: Kopfzeile wird zur Pille -----
+  const kopf = document.getElementById("kopf");
+  let geplant = false;
+  function beimScrollen(){
+    geplant = false;
+    kopf.classList.toggle("gescrollt", scrollY > 40);
+  }
+  addEventListener("scroll", () => { if (!geplant){ geplant = true; requestAnimationFrame(beimScrollen); } }, {passive:true});
+  addEventListener("resize", beimScrollen);
+  beimScrollen();
+
+  // Einblenden beim Scrollen (einmal)
+  const einblenden = new IntersectionObserver(eintraege => {
+    eintraege.forEach(e => { if (e.isIntersecting){ e.target.classList.add("sichtbar"); einblenden.unobserve(e.target); } });
+  }, {rootMargin:"0px 0px -10% 0px"});
+  document.querySelectorAll(".einblenden").forEach(el => einblenden.observe(el));
+
+  // ----- Problem: Brücke zeichnet sich beim Scrollen -----
+  document.querySelectorAll("[data-bruecke]").forEach(br => {
+    if (RUHIG){ br.classList.add("an"); return; }
+    const bb = new IntersectionObserver(e => { if (e[0].isIntersecting){ setTimeout(() => br.classList.add("an"), 300); bb.disconnect(); } }, {rootMargin:"0px 0px -15% 0px"});
+    bb.observe(br);
+  });
+
+  // ----- Funktionen: Licht folgt der Maus, Kacheln spielen einmal ab -----
+  const bento = document.querySelector("[data-bento]");
+  if (bento){
+    bento.addEventListener("pointermove", e => {
+      const k = e.target.closest(".kachel"); if (!k) return;
+      const r = k.getBoundingClientRect();
+      k.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      k.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+    if (!RUHIG){
+      // Am Handy spielen alle Kacheln einmal ab; am Computer nur die Umplanen-Kachel (Hauptversprechen 14 → 11), die anderen beim Drüberfahren
+      const kb = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting){ setTimeout(() => e.target.classList.add("aktiv"), 350); kb.unobserve(e.target); }
+      }), {rootMargin:"0px 0px -30% 0px"});
+      const ziele = matchMedia("(hover:hover)").matches ? bento.querySelectorAll(".k-umplanen") : bento.querySelectorAll(".kachel");
+      ziele.forEach(k => kb.observe(k));
+    }
+  }
+
+  // ----- Beweise: Zahl zählt einmal hoch -----
+  document.querySelectorAll("[data-zaehlen]").forEach(el => {
+    if (RUHIG) return;
+    const ziel = +el.dataset.zaehlen; el.textContent = "0";
+    const zb = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; zb.disconnect();
+      const t0 = performance.now(), dauer = 900;
+      const schritt = t => { const f = Math.min(1, (t - t0) / dauer); el.textContent = Math.round(ziel * (1 - Math.pow(1 - f, 3))); if (f < 1) requestAnimationFrame(schritt); };
+      requestAnimationFrame(schritt);
+    }, {rootMargin:"0px 0px -20% 0px"});
+    zb.observe(el);
+  });
+
+  // Menü am Handy
+  const mk = document.getElementById("menueKnopf"), menue = document.getElementById("menue");
+  mk.addEventListener("click", () => {
+    const offen = menue.classList.toggle("offen");
+    mk.setAttribute("aria-expanded", offen);
+    mk.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen");
+    mk.querySelector("path").setAttribute("d", offen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16");
+  });
+  menue.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mk.click()));
+</script>
+</body>
+</html>
